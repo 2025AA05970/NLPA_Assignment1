@@ -1,0 +1,9 @@
+sentence_id,sentence,LanguageTool_output,GoogleDocs_or_Word_output,Grammarly_or_other_output,observations,could_not_test
+H7,Mujhe yeh reprot kal tak chahiye.,,,,"Word: red underline on reprot, also on correct Mujhe/chahiye","LanguageTool/other: not yet tested"
+H8,Aaj ka schedual bahut busy hai.,,,,"Word: red underline on schedual, also on correct Aaj","LanguageTool/other: not yet tested"
+H11,Client ne feedbak diya hai uspe kaam karna hai.,,,,"Word: underlines feedbak and several correct Hindi words","LanguageTool/other: not yet tested"
+H12,Kal ka meeting cancel ho gaya plese inform karo.,,,,"Word: underlines plese and correct words gaya; blue double underline on cancel","LanguageTool/other: not yet tested"
+H13,कल की meeting के लिए agenda भेज दो।,,,,"Word: underlines Devanagari words","LanguageTool/other: not yet tested"
+H18,Hum log kal market gaye the.,,,,"Word: gaye underlined; rest clean","LanguageTool/other: not yet tested"
+H20,Woh to kal aayega tab baat karenge.,,,,"Word: aayega, baat, karenge underlined; all correct","LanguageTool/other: not yet tested"
+H26,Sab log office me the.,,,,"Word: no underline","LanguageTool/other: not yet tested"
