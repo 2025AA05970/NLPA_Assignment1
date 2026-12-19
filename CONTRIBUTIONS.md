@@ -12,35 +12,9 @@
 | Member | What they did |
 |---|---|
 | Jayant Kumar Samal | _group to confirm_ |
-| Jandyala Sasanka | Packaging and reproducibility, done with the AI coding assistant (see "AI assistance"). Checked the project against the assignment brief and listed what was missing. Diagnosed why the app failed on a fresh clone (Brown corpus and lexicon cache excluded by `.gitignore`), removed those entries from `.gitignore` and bundled `nltk_data/` and `data/cache/` so the repository runs as cloned. Added a Quick start section to the README. Ran the 18 unit tests, `eval-en` and `eval-hi` from a clean copy and confirmed the figures match the report. Consolidated the Microsoft Word findings into section 7.4 and the product CSV, and merged them with Jahnavi's LanguageTool results. Pushed the repository to GitHub. |
+| Jandyala Sasanka | Packaging and reproducibility, done with the AI coding assistant (see "AI assistance"). Checked the project against the assignment brief and listed what was missing. Diagnosed why the app failed on a fresh clone (Brown corpus and lexicon cache excluded by `.gitignore`), removed those entries from `.gitignore` and bundled `nltk_data/` and `data/cache/` so the repository runs as cloned. Added a Quick start section to the README. Cloned the final GitHub repository in the BITS Prayogshala lab, ran the tests, both evaluations and the web application there, and took the eight lab screenshots in section 10.1 of the report (session address hidden). Ran the 18 unit tests, `eval-en` and `eval-hi` from a clean copy and confirmed the figures match the report. Consolidated the Microsoft Word findings into section 7.4 and the product CSV, and merged them with Jahnavi's LanguageTool results. Pushed the repository to GitHub. |
 | Jahnavi Kollipara | Conducted independent LanguageTool testing on eight multilingual sentences; documented experimental observations and screenshots; reproduced all 18 unit tests and the 27-sentence multilingual evaluation in GitHub Codespaces; evaluated the proposed application on the same eight-sentence subset; analyzed mixed-script processing and false corrections; resolved NLTK resource permission issues through configurable resource directories; improved reproducibility and technical documentation; implemented a reproducible Hindi failure-cause audit, distinguished broken Devanagari fragments from intact Hindi tokens, and verified the remaining multilingual language-identification failures. |
 | Chaitra P | Built the initial implementation of the spell checker, the evaluation code and the datasets (with the AI coding assistant, see "AI assistance" below). Set up the project in the Prayogshala virtual lab (fresh virtual environment, dependencies, resources) and ran the web application, the 18 unit tests, `eval-en` and `eval-hi` there. Took the lab screenshots in the report. Carried out the Microsoft Word part of the product comparison |
 
-## Ownership
-The split below is a proposal. The group must write each member's name against the
-module they actually worked on, and each member commits their own modules under their own
-git identity (`git config user.name` / `user.email`). Run `git shortlog -sn --all` and
-`git log --stat --author="<name>"` to show the split from history. Record only work that
-was actually done, and update this table if the split changes.
-
-| Slot | Owner (group to confirm) | Primary ownership | Files | Report sections |
-|---|---|---|---|---|
-| 1 | _group to confirm_ | Web interface and Flask backend; virtual-lab setup; screenshots | `app.py`, `templates/`, `static/`, `README.md`, `requirements.txt` | A.1, A.2, screenshots |
-| 2 | _group to confirm_ | Spell-checking engine: candidate generation, ranking, decision logic, parameter tuning | `spellchecker/candidates.py`, `ranker.py`, `engine.py`, `context.py`, `tuning.py` | A.3, parameter justification |
-| 3 | _group to confirm_ | English datasets, baseline, metrics, failure analysis | `data/english_*.csv`, `spellchecker/baseline.py`, `evaluation.py`, `cli.py eval-en` | A.4, failure cases |
-| 4 | _group to confirm_ | Task B: Hindi dataset, language ID enhancement, product testing, architecture diagram | `data/hindi_eval.csv`, `data/hinglish_lexicon.txt`, `spellchecker/multilingual.py`, `product_testing/` | B.1, B.2 |
-
-## Shared work
-- Technical report: each member writes and signs the sections listed above; Member 1 merges.
-- Cross-review: every module gets a review from a different member before submission (note reviewer here).
-
-| Module | Author | Reviewer |
-|---|---|---|
-| web app | | |
-| engine | | |
-| evaluation | | |
-| multilingual | | |
-
 ## AI assistance
-Starter code was drafted with an AI assistant (Claude Code). Each member must read, run and
-be able to explain their modules. Declare AI use in the report if the course policy requires it.
+Claude (Anthropic) was used as a coding and writing assistant for the initial implementation, the datasets, the first report draft and the repository packaging. All results come from running the code, and the group ran, tested and reviewed everything. See the statement at the top of `report/report.md`.

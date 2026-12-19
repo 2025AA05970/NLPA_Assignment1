@@ -5,6 +5,10 @@ generates candidates (edit distance + phonetics + dictionary), ranks them with a
 context model, explains each suggestion and keeps the original when evidence is weak.
 Task B adds a lightweight Hindi/Hinglish enhancement (word-level language identification).
 
+## If you received the project as separate files
+
+The portal allowed only five files of at most 10 MB, so the submission is split: `2_Code.zip` (source, data, tests, results), `3_Resources.zip` (`nltk_data/` and `data/cache/`), `4_Screenshots.zip` and `5_Datasets_and_Results.zip`. Unzip the Code zip, then unzip the Resources zip **into the same folder** (it adds `nltk_data/` and `data/cache/`), then follow the steps below. Running `python build_submission.py` (rebuilds the HTML report) additionally needs `4_Screenshots.zip` unzipped into the same folder. The GitHub repository has everything in one place.
+
 ## Quick start (everything needed is bundled)
 
 `nltk_data/` (Brown + words) and `data/cache/` (prebuilt lexicon) are included and are **not** git-ignored, so a clone or unzip runs as-is:

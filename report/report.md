@@ -9,7 +9,7 @@
 | Jahnavi Kollipara | 2025ab05120 | 2025ab05120@wilp.bits-pilani.ac.in | Independent product testing, comparative evaluation, failure analysis, Codespaces resource configuration and documentation |
 | Chaitra P | 2025ab05200 | 2025ab05200@wilp.bits-pilani.ac.in | Built the initial implementation of the spell checker, evaluation code and datasets (with the AI coding assistant, see statement below); set up the project in the Prayogshala lab and ran the application, the unit tests and both evaluations there; took the lab screenshots; carried out the Microsoft Word part of the product comparison |
 
-_AI assistance statement:_ the starter code, datasets and first draft of this report were prepared with an AI coding assistant (Claude Code). All members reviewed and ran the code. _Group: edit or remove this line according to the course policy on AI use._
+_AI assistance:_ Claude (Anthropic), through Claude Code and the Claude chat interface, was used as a coding and writing assistant for the initial implementation, the first draft of the datasets (reviewed by the group), the first draft of this report and the repository packaging. All reported results were produced by running the code. The group ran the application and evaluations in the BITS Prayogshala lab or GitHub Codespaces, carried out the LanguageTool and Microsoft Word tests, took the screenshots, audited the Hindi failures, and reviewed and takes responsibility for the content.
 
 ## 1. Objective
 
@@ -346,7 +346,7 @@ report/screenshots/languagetool.
 
 ## 8. Limitations and next steps
 
-1. **Small, group-authored datasets** (44 English, 27 Hindi sentences, plus a 24-sentence dev set). Results show direction, not precise rates.
+1. **Small datasets, drafted with AI assistance and reviewed by the group** (44 English, 27 Hindi sentences, plus a 24-sentence dev set). Results show direction, not precise rates.
 2. **Knowledge sources.** Brown is small and dated; the dictionary is both too permissive (typos that are rare words) and incomplete (possessives). Using a larger modern corpus, a curated frequency dictionary and a possessive rule would address failures 2, 3, 5 and 6.
 3. **Next iteration (not applied to the reported results).** Treat "Dr." and similar abbreviations as non-boundaries; give names stronger protection at sentence start; repair the phonetic key for transposed digraphs; add the contraction-without-apostrophe pairs (dont/don't) to the confusion sets. Any re-evaluation after these changes must use a fresh test set, because the current one now informs the design.
 4. **Hindi** is only protected, not corrected; spelling correction inside Hindi would need its own lexicon and candidate generator.
@@ -368,23 +368,43 @@ python app.py
 
 All screenshots below were taken in the BITS Prayogshala virtual lab (Firefox, Python 3.13.9 in the project virtual environment) running the application at http://127.0.0.1:5000.
 
-![Figure 1. Multi-sentence input "Teh quick brwon fox jumped over the lazy dgo. I went to there house." After "Check spelling", three words are highlighted (brwon → brown, dgo → do, there → their) and the original and corrected text are shown side by side.](screenshots/lab_01_input_and_highlights.png)
+![Figure 1. Multi-sentence input "Teh quick brwon fox jumped over the lazy dgo. I went to there house." After "Check spelling", three words are highlighted (brwon → brown, dgo → do, there → their) and the original and corrected text are shown side by side.](screenshots/01_input_and_highlights.png)
 
-![Figure 2. A highlighted word selected: "brwon" is a non-word; "brown" is one transposition away, sounds alike and fits the context "quick … fox" (context probability 50%, score 0.73). The user can keep the original or accept the suggestion.](screenshots/lab_02_brwon_explanation.png)
+![Figure 2. A highlighted word selected: "brwon" is a non-word; "brown" is one transposition away, sounds alike and fits the context "quick … fox" (context probability 50%, score 0.73). The user can keep the original or accept the suggestion.](screenshots/02_brwon_explanation.png)
 
-![Figure 3. Failure case: "dgo" is corrected to "do" (score 0.61) instead of "dog" (0.58). Both are one edit away and the corpus has no "lazy do" or "lazy dog" bigram, so the frequency prior favours "do" (failure 2 in section 5). The original text and the other candidates stay available to the user. In the same sentence "Teh" is left unchanged (failure 1).](screenshots/lab_03_dgo_failure_case.png)
+![Figure 3. Failure case: "dgo" is corrected to "do" (score 0.61) instead of "dog" (0.58). Both are one edit away and the corpus has no "lazy do" or "lazy dog" bigram, so the frequency prior favours "do" (failure 2 in section 5). The original text and the other candidates stay available to the user. In the same sentence "Teh" is left unchanged (failure 1).](screenshots/03_dgo_failure_case.png)
 
-![Figure 4. The user overrides the suggestion by selecting the alternative candidate "dog"; the corrected text updates to "...the lazy dog. I went to their house."](screenshots/lab_04_dog_alternative_selected.png)
+![Figure 4. The user overrides the suggestion by selecting the alternative candidate "dog"; the corrected text updates to "...the lazy dog. I went to their house."](screenshots/04_dog_alternative_selected.png)
 
-![Figure 5. Lab terminal: resources already present (Brown and words, 231,863-word vocabulary), all 18 unit tests pass, and the server starts. Each "Check spelling" logs an event=check line, and each "Apply & print to terminal" logs an event=apply line with the original and corrected text: first with "do" (19:11:31), then, after the user chose the alternative, with "dog" (19:12:07). The "Bad HTTP/0.9 request" errors at 19:08:22 are a TLS (https) handshake sent to the plain-HTTP development server, probably from opening https:// instead of http://; the app itself was unaffected.](screenshots/lab_05_terminal_tests_and_apply.png)
+![Figure 5. Lab terminal: resources already present (Brown and words, 231,863-word vocabulary), all 18 unit tests pass, and the server starts. Each "Check spelling" logs an event=check line, and each "Apply & print to terminal" logs an event=apply line with the original and corrected text: first with "do" (19:11:31), then, after the user chose the alternative, with "dog" (19:12:07). The "Bad HTTP/0.9 request" errors at 19:08:22 are a TLS (https) handshake sent to the plain-HTTP development server, probably from opening https:// instead of http://; the app itself was unaffected.](screenshots/05_terminal_tests_and_apply.png)
 
-![Figure 6. Lab terminal (project virtual environment active): `python cli.py eval-en --multilingual` on the 44-sentence English test set. The figures are identical to those produced on the development machine and quoted in section 4: baseline F1 0.689, proposed F1 0.844, proposed with the multilingual enhancement F1 0.847.](screenshots/lab_06_eval_en.png)
+![Figure 6. Lab terminal (project virtual environment active): `python cli.py eval-en --multilingual` on the 44-sentence English test set. The figures are identical to those produced on the development machine and quoted in section 4: baseline F1 0.689, proposed F1 0.844, proposed with the multilingual enhancement F1 0.847.](screenshots/06_eval_en.png)
 
-![Figure 7. Lab terminal (Python 3.13.9, project virtual environment active): `python cli.py eval-hi` on the 27-sentence Hindi/Hinglish set. Without multilingual changes the false-correction rate is 0.184 (F1 0.071); with word-level language identification it is 0.006 (F1 0.800). The English regression check shows the cost: correction accuracy falls from 0.783 to 0.696. All values equal those on the development machine.](screenshots/lab_07_eval_hi.png)
+![Figure 7. Lab terminal (Python 3.13.9, project virtual environment active): `python cli.py eval-hi` on the 27-sentence Hindi/Hinglish set. Without multilingual changes the false-correction rate is 0.184 (F1 0.071); with word-level language identification it is 0.006 (F1 0.800). The English regression check shows the cost: correction accuracy falls from 0.783 to 0.696. All values equal those on the development machine.](screenshots/07_eval_hi.png)
 
-![Figure 8. Minimising unnecessary corrections: in "Priya sent the adress of the NLP lab in Mumbai." only the misspelling "adress" is corrected to "address"; the name "Priya", the domain term "NLP" and the place name "Mumbai" are left untouched.](screenshots/lab_08_names_protected.png)
+![Figure 8. Minimising unnecessary corrections: in "Priya sent the adress of the NLP lab in Mumbai." only the misspelling "adress" is corrected to "address"; the name "Priya", the domain term "NLP" and the place name "Mumbai" are left untouched.](screenshots/08_names_protected.png)
 
-![Figure 9. Uncertain case: in "Tokenization and lemmatization are common preprocessing steps." the domain terms "Tokenization" and "lemmatization" are protected by the domain lexicon, while "preprocessing" is highlighted amber. The explanation reads: not in the dictionary and no close word was found; it may be a name, a term or another language; original kept. The only option offered is to keep the original, and the corrected text is unchanged. "preprocessing" is a valid word, so this also shows the vocabulary limitation discussed in section 5.](screenshots/lab_09_uncertain_word.png)
+![Figure 9. Uncertain case: in "Tokenization and lemmatization are common preprocessing steps." the domain terms "Tokenization" and "lemmatization" are protected by the domain lexicon, while "preprocessing" is highlighted amber. The explanation reads: not in the dictionary and no close word was found; it may be a name, a term or another language; original kept. The only option offered is to keep the original, and the corrected text is unchanged. "preprocessing" is a valid word, so this also shows the vocabulary limitation discussed in section 5.](screenshots/09_uncertain_word.png)
+
+### 10.1 Independent verification run in the BITS Prayogshala lab (Jandyala Sasanka, 20 December 2026)
+
+To confirm that the submitted repository runs as cloned, the final GitHub repository was cloned into a fresh directory of a lab session, a new virtual environment was created, and the application was run end to end (Python 3.13 in the lab, as shown by the installed `cp313` packages).
+
+![Figure 10. Lab terminal: the repository is cloned from GitHub and a fresh virtual environment is created and activated.](screenshots/s01_git_clone_and_venv.png)
+
+![Figure 11. Lab terminal: `pip install -r requirements.txt` installs Flask 3.1.3 and NLTK 3.10.4 and their dependencies.](screenshots/s02_pip_install_requirements.png)
+
+![Figure 12. Lab terminal: the cloned repository already contains the Brown and words corpora (`nltk_data/corpora`) and the lexicon cache (`data/cache`), and all 18 unit tests pass.](screenshots/s03_bundled_data_and_18_tests_pass.png)
+
+![Figure 13. Lab terminal: `python cli.py eval-en --multilingual` on the 44-sentence English test set. Baseline F1 0.689, proposed F1 0.844, proposed with the multilingual enhancement F1 0.847, identical to the figures in section 4.](screenshots/s04_eval_en_results.png)
+
+![Figure 14. Lab terminal: `python cli.py eval-hi` on the 27-sentence Hindi/Hinglish set. False-correction rate falls from 0.184 (Task A application) to 0.006 with word-level language identification (F1 0.071 to 0.800); the English regression check shows correction accuracy 0.783 to 0.696.](screenshots/s05_eval_hi_results.png)
+
+![Figure 15. Lab browser: the web application at http://127.0.0.1:5000 with the input "Teh quick brwon fox jumps over the lazy dgo. I went to there house."](screenshots/s06_web_app_input.png)
+
+![Figure 16. Lab browser: after "Check spelling", three words are corrected automatically (brwon to brown, dgo to do, there to their) and the original and corrected text are shown side by side. "Teh" is left unchanged (failure 1) and "dgo" becomes "do" rather than "dog" (failure 2 in section 5).](screenshots/s07_web_app_corrections.png)
+
+![Figure 17. Lab terminal: the Flask server log (Brown corpus loaded, 231,863 words) shows the `event=check` line and, after "Apply & print to terminal", the `event=apply` line with the original and corrected text.](screenshots/s08_server_log_apply_event.png)
 
 ## 11. References and resources
 
@@ -397,5 +417,6 @@ All screenshots below were taken in the BITS Prayogshala virtual lab (Firefox, P
 - Kukich, K. (1992). Techniques for automatically correcting words in text. *ACM Computing Surveys* 24(4).
 - Conneau, A. et al. (2020). Unsupervised cross-lingual representation learning at scale (XLM-R). *ACL 2020*.
 - Flask 3.1 documentation: https://flask.palletsprojects.com
-- **External data used:** the NLTK Brown corpus and the NLTK `words` list (word frequencies, bigram model, dictionary). The English and Hindi/Hinglish evaluation sentences, the domain lexicon, the Hinglish lexicon and the confusion sets were created for this project and are not taken from an external dataset.
+- **External data used:** the NLTK Brown corpus and the NLTK `words` list (word frequencies, bigram model, dictionary). The English and Hindi/Hinglish evaluation sentences, the domain lexicon, the Hinglish lexicon and the confusion sets were created for this project (drafted with AI assistance and reviewed by the group) and are not taken from an external dataset.
+- **AI assistant:** Claude (Anthropic), used as a coding and writing assistant; see the AI assistance statement at the top of this report.
 - **Pretrained models:** none are used by the application. XLM-R is cited only in the design comparison (section 7.3) and was not run. **Libraries:** Flask and NLTK (see `requirements.txt`) and the Python standard library.
