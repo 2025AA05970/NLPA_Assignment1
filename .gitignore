@@ -7,9 +7,8 @@ __pycache__/
 .venv/
 venv/
 
-# Downloaded NLP resources and generated cache
-nltk_data/
-data/cache/
+# NOTE: nltk_data/ and data/cache/ are deliberately NOT ignored: the app needs them to run
+# (Brown corpus, words list and the prebuilt lexicon cache), so they must be pushed to GitHub.
 
 # Operating system files
 .DS_Store

@@ -5,6 +5,17 @@ generates candidates (edit distance + phonetics + dictionary), ranks them with a
 context model, explains each suggestion and keeps the original when evidence is weak.
 Task B adds a lightweight Hindi/Hinglish enhancement (word-level language identification).
 
+## Quick start (everything needed is bundled)
+
+`nltk_data/` (Brown + words) and `data/cache/` (prebuilt lexicon) are included and are **not** git-ignored, so a clone or unzip runs as-is:
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m unittest discover -s tests
+python cli.py eval-en --multilingual && python cli.py eval-hi
+python app.py
+```
 ## Reproduce in the virtual lab
 
 Developed and tested on Python 3.14 (Flask 3.1, NLTK 3.10). The web application was also run in the Prayogshala lab on Python 3.13.9. Do not upload or reuse a `.venv` created on another machine: create a fresh one in the lab with the commands below.
@@ -51,3 +62,35 @@ Quick terminal check: `python cli.py check "Teh quick brwon fox"`.
 - Damerau (1964), Levenshtein (1966) — edit distance with transpositions.
 - Philips (1990) Metaphone — basis for the simplified phonetic key.
 - Witten & Bell (1991) — interpolation idea for the bigram model.
+
+
+## GitHub Codespaces: NLTK resource configuration
+
+NLTK may reject group-writable resource directories in
+GitHub Codespaces. The application supports the optional
+SPELL_NLTK_DIR environment variable to specify a private
+resource directory.
+
+Configure the resource location:
+
+    mkdir -p "$HOME/.nlp_spellchecker/nltk_data"
+    chmod 700 "$HOME/.nlp_spellchecker"
+    chmod 700 "$HOME/.nlp_spellchecker/nltk_data"
+    export SPELL_NLTK_DIR="$HOME/.nlp_spellchecker/nltk_data"
+
+If the corpora are already available locally:
+
+    cp -R nltk_data/corpora "$SPELL_NLTK_DIR/"
+    chmod -R go-w "$SPELL_NLTK_DIR"
+
+Configure resources and run tests:
+
+    python setup_resources.py
+    python -m unittest discover -s tests -v
+    python cli.py eval-hi
+
+Launch the multilingual application:
+
+    SPELL_MULTILINGUAL=1 SPELL_HOST=0.0.0.0 python app.py
+
+Open port 5000 through the Codespaces Ports panel.

@@ -5,8 +5,8 @@
 | Name | BITS ID | Institute e-mail | Main contribution |
 |---|---|---|---|
 | Jayant Kumar Samal | 2025aa05850 | 2025aa05850@wilp.bits-pilani.ac.in | _group to confirm_ |
-| Jandyala Sasanka | 2025aa05970 | 2025aa05970@wilp.bits-pilani.ac.in | _group to confirm_ |
-| Jahnavi Kollipara | 2025ab05120 | 2025ab05120@wilp.bits-pilani.ac.in | _group to confirm_ |
+| Jandyala Sasanka | 2025aa05970 | 2025aa05970@wilp.bits-pilani.ac.in | Packaging and reproducibility (with the AI coding assistant): audited the deliverables against the assignment brief, made the repository runnable as cloned (bundled NLTK corpora and lexicon cache, corrected `.gitignore`), verified the tests and both evaluations from a clean copy, and consolidated the Microsoft Word findings into section 7.4 |
+| Jahnavi Kollipara | 2025ab05120 | 2025ab05120@wilp.bits-pilani.ac.in | Independent product testing, comparative evaluation, failure analysis, Codespaces resource configuration and documentation |
 | Chaitra P | 2025ab05200 | 2025ab05200@wilp.bits-pilani.ac.in | Built the initial implementation of the spell checker, evaluation code and datasets (with the AI coding assistant, see statement below); set up the project in the Prayogshala lab and ran the application, the unit tests and both evaluations there; took the lab screenshots; carried out the Microsoft Word part of the product comparison |
 
 _AI assistance statement:_ the starter code, datasets and first draft of this report were prepared with an AI coding assistant (Claude Code). All members reviewed and ran the code. _Group: edit or remove this line according to the course policy on AI use._
@@ -107,6 +107,50 @@ In the unchanged application, {{count_total:hindi_failures_before}} tokens faile
 | **Language identification** | (underlies both) | Nothing decides which language a word belongs to, so the English checker is applied to everything. |
 | **Candidate generation / ranking / context** | secondary | The corrections proposed for Hindi words are unrelated English words with weak evidence; and the context model is English-only, so it cannot recognise "to" in "Woh to kal aayega" as Hindi (तो). |
 
+
+#### Refined Hindi failure-cause audit
+
+An independent audit compared the character spans of
+flagged Devanagari tokens from the original application
+with those produced by the Unicode-aware tokenizer.
+
+| Refined failure cause | Count |
+|---|---:|
+| Devanagari word fragmentation | 45 |
+| Intact Devanagari words incorrectly flagged | 12 |
+| Romanized Hindi vocabulary and language-identification limitations | 48 |
+| Total | 105 |
+
+The original automatic classification attributed all 57
+Devanagari-related cases to tokenization. However, 12 of
+these tokens were intact Hindi words, including kal
+(Devanagari: कल), which were unnecessarily flagged.
+
+This distinction demonstrates that Unicode-aware
+tokenization alone cannot resolve all multilingual failures.
+Language identification and vocabulary coverage are also
+necessary.
+
+Two failures remain after the multilingual enhancement:
+
+- H11: uspe is incorrectly classified as English and
+  corrected to usp.
+- H21: jeet is flagged as uncertain but retained because
+  its language cannot be confidently determined.
+
+The second case demonstrates successful abstention despite
+an unnecessary flag.
+
+Both words are absent from the current Hinglish lexicon.
+Adding broader vocabulary coverage and improving word-level
+language identification are potential enhancements.
+
+This audit refines the interpretation of the existing
+failure cases without modifying the test dataset or the
+original evaluation metrics.
+
+Reproduction: python -m experiments.hindi_failure_audit
+
 ### 6.4 The enhancement
 
 Three lightweight changes, each evaluated separately (rows A, B, C in the table):
@@ -168,16 +212,137 @@ The workflow in the figure is what the prototype implements for English and Hind
 
 ### 7.4 Evaluation of existing products
 
-Products were tried on the common subset of eight Hindi/Hinglish sentences in `product_testing/product_comparison_template.csv` (H7, H8, H11, H12, H13, H18, H20, H26), pasted unchanged. Per-sentence notes are in that CSV.
+#### Experimental methodology
 
-![Figure 10. Microsoft Word (proofing language English (United States)) on the eight test sentences. Red wavy lines mark many Romanised Hindi words, correct and misspelled alike; Devanagari words are also marked; "cancel" gets a blue double underline.](screenshots/product_word_english_us.png)
+Eight sentences from the Hindi/Hinglish evaluation dataset
+were independently tested using the free LanguageTool online
+spell checker on 19 December 2026, in English (US) mode.
+The sentences were entered individually. Detected spelling
+errors, recommended replacements, unnecessary suggestions,
+and processing failures were recorded.
 
-| Product | Version / date tested | Handles code-mixed text? | Handles Romanised Hindi? | Observed limitations | Could not test |
-|---|---|---|---|---|---|
-| Microsoft Word (desktop, English (United States) proofing) | Screenshot in `report/screenshots/product_word_english_us.png`; _group: add Word version and date_ | No. With the English proofing language every word it does not know is underlined, including the Devanagari words in H13. | No. It cannot tell Romanised Hindi from misspelt English, so it underlines correct words (e.g. "Mujhe", "chahiye", "gaye", "aayega", "karenge") together with the real typos ("reprot", "schedual", "feedbak", "plese"). Its flags therefore carry no information about which words are errors. | Marks by dictionary only, no word-level language identification; does not protect valid foreign words, which is the false-correction behaviour measured for our Task A application in section 6. H26 ("Sab log office me the.") shows no marks, so it is not flagged only because its words look English. | Hindi proofing tools and the suggestion lists (only the underlines are in the screenshot). _Group: state whether Word auto-correct changed anything._ |
-| _Second product: group to test_ (for example LanguageTool or Google Docs) | | | | | |
+#### LanguageTool experimental results
 
-**Group to complete:** the assignment requires at least two products. Test a second one on the same eight sentences and fill the second row and the CSV. Record anything it cannot do (unsupported Hindi, paid plan, no Romanised text) in "Could not test".
+| Test ID | Expected correction | Observed result | Outcome |
+|---|---|---|---|
+| H7 | reprot to report | report suggested | Correct |
+| H8 | schedual to schedule | schedule suggested | Correct |
+| H11 | feedbak to feedback | feedback suggested | Correct |
+| H12 | plese to please | please suggested | Correct |
+| H13 | No change | Unsupported-language error | Not processed |
+| H18 | No change | No errors found | Correct |
+| H20 | No change | No errors found | Correct |
+| H26 | No change | No errors found | Correct |
+
+#### Quantitative observations
+
+| Evaluation criterion | Result |
+|---|---|
+| Labelled English spelling errors detected | 4/4 (100%) |
+| Correct first recommendations | 4/4 (100%) |
+| Unnecessary spelling flags on processed sentences | 0 |
+| Correct Romanized sentences without suggestions | 3/3 |
+| Sentence processing coverage | 7/8 (87.5%) |
+
+#### Critical analysis
+
+LanguageTool demonstrated strong performance on the tested
+Romanized Hindi-English sentences, correctly identifying
+all four English spelling errors without unnecessary
+spelling suggestions.
+
+However, the Devanagari-English mixed-script sentence
+H13 returned an unsupported-language error. This indicates
+a limitation in mixed-script processing under the tested
+configuration. The sentence was therefore excluded from
+successful-processing metrics rather than being counted
+as a correct no-change prediction.
+
+The experiment evaluates English spelling recommendations
+within code-mixed text. It does not establish general
+Hindi spelling-correction accuracy or reveal the internal
+language identification mechanism of LanguageTool.
+
+The dataset is small, so these findings should not be
+generalized to all multilingual customer communications.
+
+#### Microsoft Word comparison
+
+The same eight sentences were pasted unchanged into Microsoft Word (desktop, proofing language English (United States)). The findings below are read from the screenshot `report/screenshots/product_word_english_us.png`; Word's suggestion lists were not captured, so only its underlines are compared.
+
+![Microsoft Word (English (United States) proofing) on the eight test sentences. Red wavy lines mark many Romanised Hindi words, correct and misspelled alike, and the Devanagari words; "cancel" gets a blue double underline; H26 has no marks.](screenshots/product_word_english_us.png)
+
+| Observation | Microsoft Word | LanguageTool |
+|---|---|---|
+| Flags real English typos (reprot, schedual, feedbak, plese) | Yes (underlined) | Yes, with the correct replacement |
+| Flags correct Romanised Hindi words (e.g. Mujhe, chahiye, gaye, aayega, karenge) | Yes (false flags) | No |
+| Handles the Devanagari-English sentence H13 | Underlines the Devanagari words | Unsupported-language error |
+| Distinguishes Hindi from misspelt English | No (dictionary only) | Yes in these tests (no flags on valid Hindi words) |
+
+Word therefore cannot separate a typo from valid Romanised Hindi: its underlines carry no information about which words are errors, which is the false-correction problem that word-level language identification addresses in our application. Not recorded: the Word version and test date, whether auto-correct altered any text, and Word's suggestion lists. _Group: add the Word version and date._
+
+LanguageTool resource: https://languagetool.org/spellchecking-english
+
+#### Common-subset comparison
+
+The enhanced application was independently evaluated in
+GitHub Codespaces using the same eight sentences tested
+with LanguageTool. All four labelled English spelling
+errors were correctly repaired.
+
+| Metric | Proposed application | LanguageTool |
+|---|---:|---:|
+| English errors detected | 4/4 | 4/4 |
+| Correct replacements/recommendations | 4/4 | 4/4 |
+| Detection precision | 0.800 | 1.000 |
+| Detection recall | 1.000 | 1.000 |
+| F1-score | 0.889 | 1.000 |
+| Unnecessary spelling flags | 1 | 0 |
+| Processing coverage | 100% | 87.5% |
+
+LanguageTool detection metrics are conditional on its
+successfully processed sentences and displayed recommendations.
+
+The proposed application successfully processed the
+Devanagari-English sentence H13, for which LanguageTool
+returned an unsupported-language error.
+
+However, in H11, the proposed application incorrectly
+changed the valid Romanized Hindi word uspe to usp,
+while LanguageTool preserved the original Hindi word.
+
+The results demonstrate a trade-off between mixed-script
+processing coverage and correction precision. Additional
+language-identification safeguards and conservative
+correction thresholds could reduce false corrections.
+
+The proposed application achieved a false-correction
+rate of 1/52 (1.92%) and sentence accuracy of 7/8 (87.5%)
+on this common subset.
+
+These results are preliminary because the subset contains
+only eight sentences and four labelled spelling errors.
+
+Detailed results: product_testing/proposed_common_subset.csv
+
+
+#### Experimental evidence from LanguageTool
+
+![Correct English spelling recommendation for H11.](screenshots/languagetool/H11.png)
+
+![Unsupported-language failure for H13.](screenshots/languagetool/H13.png)
+
+All eight experimental screenshots are available in
+report/screenshots/languagetool.
+
+
+#### Experimental evidence from the proposed application
+
+![H7: Successful correction of reprot.](screenshots/proposed_app/H7.png)
+
+![H11: Unnecessary correction of the valid Hindi word uspe.](screenshots/proposed_app/H11.png)
+
+![H13: Successful mixed-script processing.](screenshots/proposed_app/H13.png)
 
 ## 8. Limitations and next steps
 

@@ -12,8 +12,8 @@
 | Member | What they did |
 |---|---|
 | Jayant Kumar Samal | _group to confirm_ |
-| Jandyala Sasanka | _group to confirm_ |
-| Jahnavi Kollipara | _group to confirm_ |
+| Jandyala Sasanka | Packaging and reproducibility, done with the AI coding assistant (see "AI assistance"). Checked the project against the assignment brief and listed what was missing. Diagnosed why the app failed on a fresh clone (Brown corpus and lexicon cache excluded by `.gitignore`), removed those entries from `.gitignore` and bundled `nltk_data/` and `data/cache/` so the repository runs as cloned. Added a Quick start section to the README. Ran the 18 unit tests, `eval-en` and `eval-hi` from a clean copy and confirmed the figures match the report. Consolidated the Microsoft Word findings into section 7.4 and the product CSV, and merged them with Jahnavi's LanguageTool results. Pushed the repository to GitHub. |
+| Jahnavi Kollipara | Conducted independent LanguageTool testing on eight multilingual sentences; documented experimental observations and screenshots; reproduced all 18 unit tests and the 27-sentence multilingual evaluation in GitHub Codespaces; evaluated the proposed application on the same eight-sentence subset; analyzed mixed-script processing and false corrections; resolved NLTK resource permission issues through configurable resource directories; improved reproducibility and technical documentation; implemented a reproducible Hindi failure-cause audit, distinguished broken Devanagari fragments from intact Hindi tokens, and verified the remaining multilingual language-identification failures. |
 | Chaitra P | Built the initial implementation of the spell checker, the evaluation code and the datasets (with the AI coding assistant, see "AI assistance" below). Set up the project in the Prayogshala virtual lab (fresh virtual environment, dependencies, resources) and ran the web application, the 18 unit tests, `eval-en` and `eval-hi` there. Took the lab screenshots in the report. Carried out the Microsoft Word part of the product comparison |
 
 ## Ownership
