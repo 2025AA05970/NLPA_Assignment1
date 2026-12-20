@@ -45,6 +45,7 @@ CODE_FILES = [
     "spellchecker/engine.py", "spellchecker/baseline.py", "spellchecker/multilingual.py",
     "spellchecker/evaluation.py", "spellchecker/tuning.py", "spellchecker/factory.py",
     "experiments/langid_holdout.py", "tests/test_core.py",
+    "experiments/english_regression_audit.py", "experiments/hindi_failure_audit.py", "tests/test_api.py",
     "templates/index.html", "static/app.js", "static/style.css",
 ]
 DATA_TEXT_FILES = ["data/confusion_sets.json", "data/domain_lexicon.txt", "data/extra_vocab.txt",
@@ -275,6 +276,8 @@ def appendices() -> str:
     parts.append("<h2>D. Failure cases (automatic cause column is a first guess)</h2>")
     for rel in FAILURE_CSVS:
         parts += [f"<h3>{rel}</h3>", csv_table(rel, "python cli.py eval-en / eval-hi")]
+    audit = "results/english_regression_audit.csv"
+    parts += [f"<h3>{audit}</h3>", csv_table(audit, "python experiments/english_regression_audit.py")]
     parts.append("<h2>E. Lexicons and parameters</h2>")
     for rel in DATA_TEXT_FILES:
         parts += [f"<h3>{rel}</h3>", f"<pre>{html.escape(read_text(rel, 'python cli.py tune'))}</pre>"]

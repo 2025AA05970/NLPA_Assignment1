@@ -4,7 +4,7 @@
 
 | Name | BITS ID | Institute e-mail | Main contribution |
 |---|---|---|---|
-| Jayant Kumar Samal | 2025aa05850 | 2025aa05850@wilp.bits-pilani.ac.in | _group to confirm_ |
+| Jayant Kumar Samal | 2025aa05850 | 2025aa05850@wilp.bits-pilani.ac.in | English regression audit and Flask API testing with Codex assistance. Compared 359 token decisions across 44 sentences, documented language protection and ranking errors in section 6.5.1, and added five API tests and the audit results to the submission. |
 | Jandyala Sasanka | 2025aa05970 | 2025aa05970@wilp.bits-pilani.ac.in | Packaging and reproducibility (with the AI coding assistant): audited the deliverables against the assignment brief, made the repository runnable as cloned (bundled NLTK corpora and lexicon cache, corrected `.gitignore`), verified the tests and both evaluations from a clean copy, and consolidated the Microsoft Word findings into section 7.4 |
 | Jahnavi Kollipara | 2025ab05120 | 2025ab05120@wilp.bits-pilani.ac.in | Independent product testing, comparative evaluation, failure analysis, Codespaces resource configuration and documentation |
 | Chaitra P | 2025ab05200 | 2025ab05200@wilp.bits-pilani.ac.in | Built the initial implementation of the spell checker, evaluation code and datasets (with the AI coding assistant, see statement below); set up the project in the Prayogshala lab and ran the application, the unit tests and both evaluations there; took the lab screenshots; carried out the Microsoft Word part of the product comparison |
@@ -173,6 +173,24 @@ On the Hindi/Hinglish set the false-correction rate fell from {{hi:A:FCR}} to {{
 | False-correction rate | {{en:full:FCR}} | {{en:ml:FCR}} |
 
 Eight tokens changed. Three were **improvements**: "Rahul" and "Sharma" are now protected as Hindi/Indian names, and "user's" is no longer turned into "users". One was neutral: "dgo" was wrongly corrected to "do" before and is now only flagged. Four were **losses**: the character model labels the English typos "hapy" and "pakage" as Romanised Hindi (so they are skipped), "hotl" becomes "unknown" (flagged, not corrected), and "emial" became "emile" as an indirect side effect: protecting the neighbouring "user's" removed the context that had favoured "email". The four losses account exactly for the drop in correct fixes (36 to 32 of 46). The trade is therefore **fewer wrong changes (false-correction rate {{en:full:FCR}} → {{en:ml:FCR}}) at the cost of missed English typos (correction accuracy {{en:full:CA}} → {{en:ml:CA}})**. That is acceptable for a customer-communication setting where a wrong automatic change is worse than a missed typo, but it is a real cost.
+
+#### 6.5.1 English regression audit (Jayant Kumar Samal)
+
+The audit compared the two systems at each word position in the same 44 English sentences, using the same lexicon and tuned parameters. The audit checks alignment before comparing each prediction with its label. Of 359 tokens, 351 had unchanged output and detection, four lost a correct prediction, three gained one and one changed between two incorrect outputs.
+
+| Row | English to multilingual output | Interpretation |
+|---|---|---|
+| N3, M2 | happy to hapy, package to pakage | Both typos received the hi-latn label. Language protection bypassed English correction. |
+| A3 | hotel to hotl | The label was unknown. The top candidate was hotel, but the engine withheld it. |
+| P7 | users to user's, email to emile | Protecting the possessive fixed one error. The adjacent typo emial was still flagged, but its top candidate was wrong. The second pass uses neighbouring outputs, so changed context is a possible explanation. |
+| P4, P8 | Raoul to Rahul, Sherman to Sharma | Protection preserved two correct names. This does not establish that the predicted language was correct. |
+| M1 | do to dgo | The system abstained instead of applying a wrong edit. Neither output matched dog. |
+
+Corrected errors fell from 36 to 32 out of 46. Unnecessary edits fell from four to one out of 313 valid tokens. Both systems got 32 of 44 sentences fully right. N3 and A3 became wrong while P4 and P8 became correct. M2 and P7 still contained errors. Thus sentence accuracy alone hides the cost of language protection.
+
+For uncertain language labels in English contexts, offer the strongest English candidate for confirmation while retaining the original by default. Test this policy on separate English and code-mixed examples before changing the application. These observations come from the existing evaluation set.
+
+Reproduce with `python experiments/english_regression_audit.py` and `python -m unittest discover -s tests`. The local Windows run passed 23 tests including five new Flask tests covering health, multi-sentence offsets and explanations, mixed user choices, invalid input and invalid decisions. These API tests exercise the server without a browser. The earlier lab screenshots document the original 18 tests.
 
 ### 6.6 Threats to validity
 
