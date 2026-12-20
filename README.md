@@ -5,10 +5,6 @@ generates candidates (edit distance + phonetics + dictionary), ranks them with a
 context model, explains each suggestion and keeps the original when evidence is weak.
 Task B adds a lightweight Hindi/Hinglish enhancement (word-level language identification).
 
-## If you received the project as separate files
-
-The portal allowed only five files of at most 10 MB, so the submission is split: `2_Code.zip` (source, data, tests, results), `3_Resources.zip` (`nltk_data/` and `data/cache/`), `4_Screenshots.zip` and `5_Datasets_and_Results.zip`. Unzip the Code zip, then unzip the Resources zip **into the same folder** (it adds `nltk_data/` and `data/cache/`), then follow the steps below. Running `python build_submission.py` (rebuilds the HTML report) additionally needs `4_Screenshots.zip` unzipped into the same folder. The GitHub repository has everything in one place.
-
 ## Quick start (everything needed is bundled)
 
 `nltk_data/` (Brown + words) and `data/cache/` (prebuilt lexicon) are included and are **not** git-ignored, so a clone or unzip runs as-is:
@@ -20,6 +16,7 @@ python -m unittest discover -s tests
 python cli.py eval-en --multilingual && python cli.py eval-hi
 python app.py
 ```
+
 ## Reproduce in the virtual lab
 
 Repository: https://github.com/2025AA05970/NLPA_Assignment1. The portal zip has the same layout, with smaller screenshots and without the generated `submission/` HTML.
@@ -34,7 +31,9 @@ python -m unittest discover -s tests -v
 python cli.py tune                 # optional: grid-search parameters on data/english_dev.csv
 python cli.py eval-en --multilingual   # Task A evaluation (+ baseline, ablations, regression)
 python cli.py eval-hi              # Task B before/after evaluation
-python experiments/langid_holdout.py   # hold-out check of the character language model
+python experiments/langid_holdout.py   # optional hold-out check of the language model (needs a system word list, /usr/share/dict/words)
+python -m experiments.hindi_failure_audit       # Hindi failure-cause audit (section 6.3)
+python experiments/english_regression_audit.py  # English regression audit (section 6.5.1)
 python build_submission.py         # assemble submission/Group39_NLP_A1_PS6.html (report + code + outputs)
 python app.py                      # web app at http://127.0.0.1:5000
 ```

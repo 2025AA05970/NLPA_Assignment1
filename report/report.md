@@ -89,7 +89,7 @@ The proposed system produced 16 failing tokens on the test set (the baseline: 34
 
 ### 6.1 Dataset
 
-`data/hindi_eval.csv` has 27 sentences with Hindi as the second language: pure Devanagari, Hindi–English code-mixed sentences in Roman script, mixed-script sentences, transliteration variants (nahin/nahi, me/mein, wo/woh), ambiguous words that are valid in both languages (**to** = तो, **main** = मैं, **is** = इस, **the** = थे, **par**, **bas**) and correct sentences that must remain unchanged. Four sentences contain an English typo inside Hinglish ("reprot", "schedual", "feedbak", "plese"); the expected output corrects only those. Hindi spelling itself is not corrected: we only test that Hindi words are left alone. _Group: have a fluent Hindi reader verify the sentences and labels before submission._
+`data/hindi_eval.csv` has 27 sentences with Hindi as the second language: pure Devanagari, Hindi–English code-mixed sentences in Roman script, mixed-script sentences, transliteration variants (nahin/nahi, me/mein, wo/woh), ambiguous words that are valid in both languages (**to** = तो, **main** = मैं, **is** = इस, **the** = थे, **par**, **bas**) and correct sentences that must remain unchanged. Four sentences contain an English typo inside Hinglish ("reprot", "schedual", "feedbak", "plese"); the expected output corrects only those. Hindi spelling itself is not corrected: we only test that Hindi words are left alone. The sentences and labels have not been checked by an independent fluent Hindi reader, so the Hindi results should be read with that limitation in mind.
 
 ### 6.2 Running the Task A application unchanged
 
