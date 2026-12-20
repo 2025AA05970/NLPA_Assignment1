@@ -294,6 +294,15 @@ h3{font-size:1.1rem} table{border-collapse:collapse;margin:.8rem 0;width:100%} t
 th{background:#eef1fb} table.small{font-size:.78rem} pre{background:#f6f7fb;border:1px solid #c9cfdd;padding:.6rem;overflow:auto;font-size:.78rem;white-space:pre-wrap}
 code{background:#f1f3fa;padding:0 .2rem;border-radius:3px} svg{max-width:100%;height:auto;border:1px solid #c9cfdd;border-radius:6px;margin:.5rem 0}
 figure{margin:1rem 0} figure img{max-width:100%;height:auto;border:1px solid #c9cfdd;border-radius:6px} figcaption{font-size:.85rem;color:#444}
+body > table:first-of-type{table-layout:fixed}
+body > table:first-of-type th:nth-child(1){width:13%}
+body > table:first-of-type th:nth-child(2){width:12%}
+body > table:first-of-type th:nth-child(3){width:18%}
+body > table:first-of-type td{overflow-wrap:anywhere}
+body > table:first-of-type td:nth-child(2){white-space:nowrap}
+@media print{body > table:first-of-type{font:9pt/1.3 Arial,sans-serif}
+body > table:first-of-type :is(th,td){padding:4pt 3pt}
+body > table:first-of-type td:nth-child(-n+3){font-size:8.3pt}}
 @media print{body{max-width:none;margin:0} h1{page-break-before:always} pre{page-break-inside:auto} figure{page-break-inside:avoid}}
 """
 
