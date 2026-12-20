@@ -22,6 +22,8 @@ python app.py
 ```
 ## Reproduce in the virtual lab
 
+Repository: https://github.com/2025AA05970/NLPA_Assignment1. The portal zip has the same layout, with smaller screenshots and without the generated `submission/` HTML.
+
 Developed and tested on Python 3.14 (Flask 3.1, NLTK 3.10). The web application was also run in the Prayogshala lab on Python 3.13.9. Do not upload or reuse a `.venv` created on another machine: create a fresh one in the lab with the commands below.
 
 ```bash

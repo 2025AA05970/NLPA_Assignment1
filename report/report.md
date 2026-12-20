@@ -7,9 +7,9 @@
 | Jayant Kumar Samal | 2025aa05850 | 2025aa05850@wilp.bits-pilani.ac.in | English regression audit and Flask API testing with Codex assistance. Compared 359 token decisions across 44 sentences, documented language protection and ranking errors in section 6.5.1, and added five API tests and the audit results to the submission. |
 | Jandyala Sasanka | 2025aa05970 | 2025aa05970@wilp.bits-pilani.ac.in | Packaging and reproducibility (with the AI coding assistant): audited the deliverables against the assignment brief, made the repository runnable as cloned (bundled NLTK corpora and lexicon cache, corrected `.gitignore`), verified the tests and both evaluations from a clean copy, and consolidated the Microsoft Word findings into section 7.4 |
 | Jahnavi Kollipara | 2025ab05120 | 2025ab05120@wilp.bits-pilani.ac.in | Independent product testing, comparative evaluation, failure analysis, Codespaces resource configuration and documentation |
-| Chaitra P | 2025ab05200 | 2025ab05200@wilp.bits-pilani.ac.in | Built the initial implementation of the spell checker, evaluation code and datasets (with the AI coding assistant, see statement below); set up the project in the Prayogshala lab and ran the application, the unit tests and both evaluations there; took the lab screenshots; carried out the Microsoft Word part of the product comparison |
+| Chaitra P | 2025ab05200 | 2025ab05200@wilp.bits-pilani.ac.in | Set up the base implementation of the spell checker (Flask web application and HTML/JS front end; engine with candidate generation, ranking, real-word detection and protection of names and domain terms; dictionary baseline; evaluation code and metrics; English datasets). Set up the project in the Prayogshala lab and ran the application, the unit tests and both evaluations there; took the lab screenshots. |
 
-_AI assistance:_ Claude (Anthropic), through Claude Code and the Claude chat interface, was used as a coding and writing assistant for the initial implementation, the first draft of the datasets (reviewed by the group), the first draft of this report and the repository packaging. All reported results were produced by running the code. The group ran the application and evaluations in the BITS Prayogshala lab or GitHub Codespaces, carried out the LanguageTool and Microsoft Word tests, took the screenshots, audited the Hindi failures, and reviewed and takes responsibility for the content.
+_AI assistance:_ Claude (Anthropic), through Claude Code and the Claude chat interface, was used as a coding and writing assistant for the initial implementation, the first draft of the datasets (reviewed by the group), the first draft of this report and the repository packaging. Codex (OpenAI) assisted Jayant Kumar Samal with the English regression audit and the Flask API tests. All reported results were produced by running the code. The group ran the application and evaluations in the BITS Prayogshala lab or GitHub Codespaces, carried out the LanguageTool and Microsoft Word tests, took the screenshots, audited the Hindi and English failures, and reviewed and takes responsibility for the content.
 
 ## 1. Objective
 
@@ -24,6 +24,7 @@ All numbers below are produced by `python cli.py eval-en --multilingual`, `pytho
 - **Statistics:** NLTK Brown corpus ({{lex:tokens}} word tokens) for word frequencies and bigram counts. The NLTK `words` list is added to the dictionary of valid words, which prevents rare real words from being flagged (the cost of this choice is discussed in section 5).
 - **Curated lists** (`data/`): domain lexicon (technology/NLP terms), extra vocabulary (contractions, modern words), 34 confusion sets (their/there/they're, then/than, affect/effect, …).
 - **Environment:** the application was set up and executed in the BITS Prayogshala virtual lab (Python 3.13.9, fresh virtual environment). The dependencies, language resources (NLTK Brown and words) and datasets were configured there, and the web application, the 18 unit tests and both evaluations were run in the lab (section 10, Figures 1 to 9). Setup steps are in section 9 and the README.
+- **Submission files and repository:** the portal submission is (1) `Group39_NLP_Assignment1_PS6_Report.pdf` (this report) and (2) `Group39_NLP_Assignment1_PS6.zip` (the project). The zip has the same folder layout as the GitHub repository (https://github.com/2025AA05970/NLPA_Assignment1) that this report refers to, with two differences caused by the portal's 10 MB limit: the screenshots in `report/screenshots/` are reduced in size, and the generated HTML in `submission/` is left out (it is rebuilt by `python build_submission.py`; this PDF is the same report).
 
 ### 2.2 Pipeline
 
@@ -297,7 +298,7 @@ The same eight sentences were pasted unchanged into Microsoft Word (desktop, pro
 | Handles the Devanagari-English sentence H13 | Underlines the Devanagari words | Unsupported-language error |
 | Distinguishes Hindi from misspelt English | No (dictionary only) | Yes in these tests (no flags on valid Hindi words) |
 
-Word therefore cannot separate a typo from valid Romanised Hindi: its underlines carry no information about which words are errors, which is the false-correction problem that word-level language identification addresses in our application. Not recorded: the Word version and test date, whether auto-correct altered any text, and Word's suggestion lists. _Group: add the Word version and date._
+Word therefore cannot separate a typo from valid Romanised Hindi: its underlines carry no information about which words are errors, which is the false-correction problem that word-level language identification addresses in our application. Test conditions: Microsoft Word for Mac (Microsoft 365 desktop application, as the screenshot shows), proofing language English (United States), a new blank document, tested in December 2026; the exact build number is not shown in the screenshot and was not recorded. Not recorded: whether auto-correct altered any text, and Word's suggestion lists.
 
 LanguageTool resource: https://languagetool.org/spellchecking-english
 
@@ -394,7 +395,7 @@ All screenshots below were taken in the BITS Prayogshala virtual lab (Firefox, P
 
 ![Figure 4. The user overrides the suggestion by selecting the alternative candidate "dog"; the corrected text updates to "...the lazy dog. I went to their house."](screenshots/04_dog_alternative_selected.png)
 
-![Figure 5. Lab terminal: resources already present (Brown and words, 231,863-word vocabulary), all 18 unit tests pass, and the server starts. Each "Check spelling" logs an event=check line, and each "Apply & print to terminal" logs an event=apply line with the original and corrected text: first with "do" (19:11:31), then, after the user chose the alternative, with "dog" (19:12:07). The "Bad HTTP/0.9 request" errors at 19:08:22 are a TLS (https) handshake sent to the plain-HTTP development server, probably from opening https:// instead of http://; the app itself was unaffected.](screenshots/05_terminal_tests_and_apply.png)
+![Figure 5. Lab terminal: resources already present (Brown and words, 231,863-word vocabulary), all 18 unit tests pass (the suite at that time; 23 in the final repository, see section 10.1), and the server starts. Each "Check spelling" logs an event=check line, and each "Apply & print to terminal" logs an event=apply line with the original and corrected text: first with "do" (19:11:31), then, after the user chose the alternative, with "dog" (19:12:07). The "Bad HTTP/0.9 request" errors at 19:08:22 are a TLS (https) handshake sent to the plain-HTTP development server, probably from opening https:// instead of http://; the app itself was unaffected.](screenshots/05_terminal_tests_and_apply.png)
 
 ![Figure 6. Lab terminal (project virtual environment active): `python cli.py eval-en --multilingual` on the 44-sentence English test set. The figures are identical to those produced on the development machine and quoted in section 4: baseline F1 0.689, proposed F1 0.844, proposed with the multilingual enhancement F1 0.847.](screenshots/06_eval_en.png)
 
@@ -406,13 +407,15 @@ All screenshots below were taken in the BITS Prayogshala virtual lab (Firefox, P
 
 ### 10.1 Independent verification run in the BITS Prayogshala lab (Jandyala Sasanka, 20 December 2026)
 
+**Note on the number of unit tests:** all lab screenshots in this report (Figures 5 and 12) show the suite as it was when they were taken, with 18 unit tests. Five Flask API tests were added afterwards (section 6.5.1), so the final repository runs 23 tests; `python -m unittest discover -s tests` passes all 23.
+
 To confirm that the submitted repository runs as cloned, the final GitHub repository was cloned into a fresh directory of a lab session, a new virtual environment was created, and the application was run end to end (Python 3.13 in the lab, as shown by the installed `cp313` packages).
 
 ![Figure 10. Lab terminal: the repository is cloned from GitHub and a fresh virtual environment is created and activated.](screenshots/s01_git_clone_and_venv.png)
 
 ![Figure 11. Lab terminal: `pip install -r requirements.txt` installs Flask 3.1.3 and NLTK 3.10.4 and their dependencies.](screenshots/s02_pip_install_requirements.png)
 
-![Figure 12. Lab terminal: the cloned repository already contains the Brown and words corpora (`nltk_data/corpora`) and the lexicon cache (`data/cache`), and all 18 unit tests pass.](screenshots/s03_bundled_data_and_18_tests_pass.png)
+![Figure 12. Lab terminal: the cloned repository already contains the Brown and words corpora (`nltk_data/corpora`) and the lexicon cache (`data/cache`), and all 18 unit tests pass (the suite at that time; 23 in the final repository, see the note at the start of this section).](screenshots/s03_bundled_data_and_18_tests_pass.png)
 
 ![Figure 13. Lab terminal: `python cli.py eval-en --multilingual` on the 44-sentence English test set. Baseline F1 0.689, proposed F1 0.844, proposed with the multilingual enhancement F1 0.847, identical to the figures in section 4.](screenshots/s04_eval_en_results.png)
 
