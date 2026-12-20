@@ -1,0 +1,9 @@
+Run time: 2026-12-20T16:42:38.4789798+05:30
+Word for Windows 16.0, build 16.0.20625
+Range.GetSpellingSuggestions() | English (United States) | LCID 1033
+Case | Input | Expected | First suggestion | Result
+H7 | reprot | report | report | PASS
+H8 | schedual | schedule | schedule | PASS
+H11 | feedbak | feedback | feedback | PASS
+H12 | plese | please | please | PASS
+Correct first suggestions: 4/4

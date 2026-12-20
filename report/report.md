@@ -235,7 +235,7 @@ The workflow in the figure is what the prototype implements for English and Hind
 
 Eight sentences from the Hindi/Hinglish evaluation dataset
 were independently tested using the free LanguageTool online
-spell checker on 19 December 2026, in English (US) mode.
+spell checker on 19 December 2026, with the language selector displaying English (US flag).
 The sentences were entered individually. Detected spelling
 errors, recommended replacements, unnecessary suggestions,
 and processing failures were recorded.
@@ -287,18 +287,20 @@ generalized to all multilingual customer communications.
 
 #### Microsoft Word comparison
 
-The same eight sentences were pasted unchanged into Microsoft Word (desktop, proofing language English (United States)). The findings below are read from the screenshot `report/screenshots/product_word_english_us.png`; Word's suggestion lists were not captured, so only its underlines are compared.
+The same eight sentences were pasted unchanged into Microsoft Word (desktop, proofing language English (United States)). The original Mac screenshot at `report/screenshots/product_word_english_us.png` documents underlines only. In a separate Word for Windows check (version 16.0, build 16.0.20625), we entered each of the four sentences in a blank document, set English (United States) and recorded the first result from `Range.GetSpellingSuggestions()` for each typo. We compared all other words by underline only.
+
+To reproduce the Windows check, run `product_testing/word_verification.ps1` from the project root in PowerShell with desktop Word and US English proofing installed. The recorded results are in `product_testing/word_verification_results.txt`.
 
 ![Microsoft Word (English (United States) proofing) on the eight test sentences. Red wavy lines mark many Romanised Hindi words, correct and misspelled alike, and the Devanagari words; "cancel" gets a blue double underline; H26 has no marks.](screenshots/product_word_english_us.png)
 
 | Observation | Microsoft Word | LanguageTool |
 |---|---|---|
-| Flags real English typos (reprot, schedual, feedbak, plese) | Yes (underlined) | Yes, with the correct replacement |
+| Flags real English typos (reprot, schedual, feedbak, plese) | Yes, all four underlined on Mac. First suggestion correct on Windows for 4/4 (report, schedule, feedback, please). | Yes, with the correct replacement |
 | Flags correct Romanised Hindi words (e.g. Mujhe, chahiye, gaye, aayega, karenge) | Yes (false flags) | No |
 | Handles the Devanagari-English sentence H13 | Underlines the Devanagari words | Unsupported-language error |
-| Distinguishes Hindi from misspelt English | No (dictionary only) | Yes in these tests (no flags on valid Hindi words) |
+| Treatment of valid Romanised Hindi words | Flagged several valid words. | Did not flag the valid Romanised Hindi words in these tests (mechanism unknown). |
 
-Word therefore cannot separate a typo from valid Romanised Hindi: its underlines carry no information about which words are errors, which is the false-correction problem that word-level language identification addresses in our application. Test conditions: Microsoft Word for Mac (Microsoft 365 desktop application, as the screenshot shows), proofing language English (United States), a new blank document, tested in December 2026; the exact build number is not shown in the screenshot and was not recorded. Not recorded: whether auto-correct altered any text, and Word's suggestion lists.
+Word underlined both English typos and valid Romanised Hindi words in these examples. A correct first suggestion for a typo does not resolve false flags on valid words. The eight-sentence screenshot was taken in Microsoft Word for Mac (Microsoft 365 desktop, English (United States), new blank document, December 2026). The exact Mac build was not recorded. We did not record whether AutoCorrect changed any text.
 
 LanguageTool resource: https://languagetool.org/spellchecking-english
 
